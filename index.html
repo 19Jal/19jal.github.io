@@ -285,12 +285,14 @@ dialog[open]{animation:pop .18s ease-out}
         <li>Converted every neural stage to TensorRT and profiled latency, memory and per-stage energy on an NVIDIA Jetson Orin Nano.</li>
         <li>Showed a released recognition model breaks on a different pose estimator (unnormalized keypoint confidence), and fixed it with fine-tuning.</li>
         <li>Tested a distilled student with an RGB-aware teacher against a retrained control, with 95% paired bootstrap intervals.</li>
+        <li>Released the measurement harness as open source. It applies one protocol to keypoint, RGB and two-stream pipelines on Jetson and desktop GPUs.</li>
       </ul>
       <dl class="results">
         <div class="result"><dt>2.41×</dt><dd>less system energy for +1.06 WER, with no retraining</dd></div>
         <div class="result"><dt>57.70 → 21.78</dt><dd>dev WER recovered after a pose-estimator swap</dd></div>
       </dl>
-      <ul class="tags"><li>PyTorch</li><li>ONNX</li><li>TensorRT</li><li>Jetson Orin Nano</li><li>RTMPose / DWPose</li><li>FP16 / INT8</li></ul>
+      <ul class="tags"><li>PyTorch</li><li>ONNX</li><li>TensorRT</li><li>Jetson Orin Nano</li><li>RTMPose / DWPose</li><li>FP16 / INT8</li><li>NVML / RAPL</li><li>Docker</li></ul>
+      <p class="proj-links"><a href="https://github.com/19Jal/cslr-cost-harness" target="_blank" rel="noopener">View the harness on GitHub</a></p>
     </div>
   </article>
 
@@ -657,6 +659,9 @@ dialog[open]{animation:pop .18s ease-out}
   <div id="publications">
     <h2>Publications</h2>
     <ul class="pubs">
+      <li><b>The Hidden Cost of Pose: Whole-Pipeline Measurement of Keypoint-Based Continuous Sign Language Recognition</b>
+        <p class="venue">Under review, 2026. First author of three.</p>
+        <a href="https://github.com/19Jal/cslr-cost-harness" target="_blank" rel="noopener">Code: github.com/19Jal/cslr-cost-harness</a></li>
       <li><b>DINOv2-Pretrained Vision Transformers for Stroke and Heart Failure Detection from Chest X-rays with Limited Labeled Data</b>
         <p class="venue">Journal of Imaging Informatics in Medicine (Springer Nature), 2026. Second author of four.</p>
         <a href="https://doi.org/10.1007/s10278-026-02133-5" target="_blank" rel="noopener">doi.org/10.1007/s10278-026-02133-5</a></li>
