@@ -473,16 +473,19 @@ dialog[open]{animation:pop .18s ease-out}
     </article>
 
     <article class="card" data-tags="firmware">
-      <div class="media contain"><img src="assets/img/companion-3d.jpg" alt="3D model of the desktop companion enclosure" loading="lazy"></div>
+      <div class="media duo"><video controls muted loop playsinline preload="none" poster="assets/video/bongo-cat.jpg" aria-label="The cat on the OLED taps its paws as keys are pressed, with the keys-per-second count in the corner"><source src="assets/video/bongo-cat.mp4" type="video/mp4"></video><button class="zoom" data-full="assets/img/bongo-cat.jpg" data-caption="The finished device in its 3D-printed case: ESP32-S3 with a 128×64 SH1106 OLED" aria-label="Enlarge photo of the device"><img src="assets/img/bongo-cat.jpg" alt="Bongo Cat drawn on a small OLED screen in a blue and grey 3D-printed case" loading="lazy" style="width:100%;height:100%;object-fit:cover"></button></div>
       <div class="body">
-        <h3>Keyboard-reactive desktop companion <span class="status">In progress</span></h3>
+        <h3>Bongo Cat desk companion</h3>
         <p class="ctx">Personal project, 2026</p>
-        <p>A small USB device with an animated character that reacts as you type on a Windows PC.</p>
+        <p>A hardware take on the Bongo Cat desktop app: a USB device on my desk whose cat drums its paws on an OLED as I type, with a live keys-per-second count.</p>
         <details><summary>Details</summary><ul>
-          <li>A PC app captures typing events and streams them over a serial COM port.</li>
-          <li>Enclosure currently being designed in 3D.</li>
+          <li>ESP32-S3 firmware in C (ESP-IDF) split into three FreeRTOS tasks: USB receive, LED flashing, and a lowest-priority display task so screen redraws never delay input.</li>
+          <li>Wrote the SH1106 OLED driver on the ESP-IDF I2C master API. It finds the display on the bus by itself and only sends a frame when the screen changes, capped near 30 fps.</li>
+          <li>The Windows side is a Python script: a keyboard hook sends one byte per key press over USB serial, and the script finds the board by its USB ID and reconnects on its own.</li>
+          <li>Cat animation frames come from an open-source ESP32 Bongo Cat project, credited in the repo.</li>
         </ul></details>
-        <ul class="tags"><li>Embedded C++</li><li>Serial / USB</li><li>3D design</li></ul>
+        <ul class="tags"><li>ESP32-S3 / ESP-IDF</li><li>C</li><li>FreeRTOS</li><li>I2C</li><li>Python</li></ul>
+        <p class="proj-links"><a href="https://github.com/19Jal/bongo-cat-desk" target="_blank" rel="noopener">View on GitHub</a></p>
       </div>
     </article>
 
