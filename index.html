@@ -419,6 +419,37 @@ dialog[open]{animation:pop .18s ease-out}
     </div>
   </article>
 
+  <article class="feature flip" data-tags="pcb firmware" id="smile">
+    <div class="visual">
+      <figure>
+        <button class="zoom frame" data-full="assets/img/smile-field.jpg" data-caption="Field testing the prototype on soil outdoors" aria-label="Enlarge field test photo">
+          <img src="assets/img/smile-field.jpg" alt="Prototype electronics in an open box on grass, with a sensor placed in the soil" loading="lazy" width="1200" height="900">
+        </button>
+        <figcaption>Field testing the prototype: sensors in the soil, readings sent to the cloud.</figcaption>
+        <div class="thumbs">
+          <button class="zoom" data-full="assets/img/smile-device.jpg" data-caption="Assembled device in its wooden case, with the soil pH probe and battery pack"><img src="assets/img/smile-device.jpg" alt="Wooden case with a soil pH probe and battery holder mounted on it" loading="lazy"></button>
+          <button class="zoom" data-full="assets/img/pkm-pcb.jpg" data-caption="PCB I laid out in EAGLE: Wi-Fi module with level shifter, RS-485 converter for the NPK sensor and a boost converter for the battery supply"><img src="assets/img/pkm-pcb.jpg" alt="EAGLE PCB layout labeled Smart Soil Selector" loading="lazy"></button>
+          <button class="zoom" data-full="assets/img/smile-app.jpg" data-caption="The team's app: soil readings and suggested crops"><img src="assets/img/smile-app.jpg" alt="App screen showing soil temperature, pH, NPK and suggested crops" loading="lazy" style="object-position:top"></button>
+        </div>
+      </figure>
+    </div>
+    <div>
+      <h3>SMILE: soil analyzer for crop recommendation</h3>
+      <p class="ctx">PKM-KC national student innovation program, ITS, 2021. Five-person team; won national funding.</p>
+      <p class="lead">A portable probe that measures a plot's soil temperature, pH and nitrogen, phosphorus and potassium levels, then sends the readings to the team's Android app, which suggests crops that suit that soil and how to grow them. I owned the electronics, firmware and cloud database.</p>
+      <div class="flow" role="img" aria-label="Data path: temperature, pH and NPK sensors feed an Arduino UNO, which passes readings to an ESP8266 Wi-Fi module, which writes them to a Firebase Realtime Database that the Android app reads." style="margin:0 0 18px">
+        <span class="node">Soil sensors<small>temperature, pH, NPK</small></span><span class="arrow">→</span><span class="node">Arduino UNO</span><span class="arrow">→</span><span class="node">ESP8266 Wi-Fi</span><span class="arrow">→</span><span class="node hot">Firebase Realtime Database</span><span class="arrow">→</span><span class="node">Android app</span>
+      </div>
+      <ul class="did">
+        <li>Designed the circuit and laid out the PCB in EAGLE: one board for the ESP-01 Wi-Fi module and its level shifter, an RS-485 converter for the NPK sensor, and a boost converter for battery power.</li>
+        <li>Wrote the Arduino firmware: it polls the NPK sensor over Modbus RTU (RS-485), averages the analog pH and LM35 temperature readings, and passes each set to the Wi-Fi module as a comma-separated line over serial.</li>
+        <li>Set up the Firebase Realtime Database and wrote the ESP8266 code that parses each line and writes temperature, pH, N, P and K to it for the app to read.</li>
+        <li>Assembled the prototype into a wooden case and tested it on soil outdoors.</li>
+      </ul>
+      <ul class="tags"><li>Arduino</li><li>ESP8266</li><li>Modbus RTU / RS-485</li><li>Firebase</li><li>EAGLE PCB</li></ul>
+    </div>
+  </article>
+
   <!-- ===== GRID ===== -->
   <div class="grid" id="grid">
 
@@ -592,7 +623,7 @@ dialog[open]{animation:pop .18s ease-out}
     </article>
 
     <article class="card" data-tags="pcb firmware">
-      <div class="media"><button class="zoom" data-full="assets/img/fish-pcb.jpg" data-caption="Sensor node PCB I designed in EAGLE: NodeMCU socket, 4051 multiplexer and sensor headers" aria-label="Enlarge PCB layout" style="height:100%;width:100%"><img src="assets/img/fish-pcb.jpg" alt="EAGLE PCB layout of the sensor node" loading="lazy" style="width:100%;height:100%;object-fit:cover"></button></div>
+      <div class="media"><button class="zoom" data-full="assets/img/fish-node.jpg" data-caption="The assembled monitoring node in its acrylic case, with the temperature probe cable" aria-label="Enlarge photo of the monitoring node" style="height:100%;width:100%"><img src="assets/img/fish-node.jpg" alt="Monitoring node electronics in a clear acrylic case on a wooden table, with sensor cables" loading="lazy" style="width:100%;height:100%;object-fit:cover"></button></div>
       <div class="body">
         <h3>Fish farm water monitoring</h3>
         <p class="ctx">Internship (Kerja Praktik), Intelligent Electronics Lab, ITS, 2021</p>
@@ -604,6 +635,7 @@ dialog[open]{animation:pop .18s ease-out}
           <li>Tested in four different solutions.</li>
         </ul></details>
         <ul class="tags"><li>ESP8266</li><li>Arduino C++</li><li>EAGLE PCB</li><li>ThingSpeak</li></ul>
+        <p class="proj-links"><button class="zoom" data-full="assets/img/fish-pcb.jpg" data-caption="Sensor node PCB I designed in EAGLE: NodeMCU socket, 4051 multiplexer and sensor headers" style="all:unset;cursor:zoom-in;color:var(--navy);text-decoration:underline;text-underline-offset:3px">See the PCB layout</button></p>
       </div>
     </article>
 
@@ -619,21 +651,6 @@ dialog[open]{animation:pop .18s ease-out}
           <li>Deployed on a Terasic DE-10 Lite with Intel Quartus Prime.</li>
         </ul></details>
         <ul class="tags"><li>Verilog</li><li>Quartus Prime</li><li>ModelSim</li></ul>
-      </div>
-    </article>
-
-    <article class="card" data-tags="pcb firmware">
-      <div class="media duo"><button class="zoom" data-full="assets/img/pkm-system.jpg" data-caption="System design: soil sensors into an Arduino, sent over Wi-Fi to the app" aria-label="Enlarge system diagram"><img src="assets/img/pkm-system.jpg" alt="System diagram of soil sensors, Arduino, Wi-Fi module and phone" loading="lazy" style="width:100%;height:100%;object-fit:contain;padding:6px"></button><button class="zoom" data-full="assets/img/smile-app.jpg" data-caption="The team's app: soil readings and suggested crops" aria-label="Enlarge app screenshot"><img src="assets/img/smile-app.jpg" alt="App screen showing soil temperature, pH, NPK and suggested crops" loading="lazy" style="width:100%;height:100%;object-fit:cover;object-position:top"></button></div>
-      <div class="body">
-        <h3>SMILE: soil analyzer for crop recommendation</h3>
-        <p class="ctx">PKM national student innovation competition, 2020</p>
-        <p>A soil probe that recommends suitable crops through an Android app. Passed the national funding stage.</p>
-        <details><summary>Details</summary><ul>
-          <li>Owned the electrical design in a five-person team.</li>
-          <li>Arduino UNO reads NPK, pH and humidity sensors and sends data over ESP8266 Wi-Fi.</li>
-          <li>Designed the PCB in EAGLE.</li>
-        </ul></details>
-        <ul class="tags"><li>Arduino</li><li>ESP8266</li><li>EAGLE PCB</li></ul>
       </div>
     </article>
 
