@@ -99,6 +99,10 @@ section{padding:56px 0}
 .feature:first-of-type{border-top:0;padding-top:8px}
 .feature.flip .visual{order:2}
 @media (max-width:860px){.feature{grid-template-columns:1fr}.feature.flip .visual{order:0}}
+.feature.thesis{row-gap:28px}
+.feature.thesis .visual{grid-column:1/-1}
+.feature.thesis .results{grid-template-columns:1fr 1fr;margin-top:4px}
+@media (max-width:480px){.feature.thesis .results{grid-template-columns:1fr}}
 .ctx{font-size:.92rem;color:var(--muted);margin:.45em 0 1em}
 .lead{font-size:1.06rem}
 .did{margin:0 0 1.2em;padding-left:1.1em}
@@ -265,40 +269,35 @@ dialog[open]{animation:pop .18s ease-out}
   </div>
 
   <!-- ===== FEATURED ===== -->
-  <article class="feature" data-tags="ml deploy" id="thesis">
+  <article class="feature thesis" data-tags="ml deploy" id="thesis">
     <div class="visual">
-      <div class="diagram" role="img" aria-label="Sign language recognition pipeline. Video decoding, person detection, cropping, pose estimation and keypoint processing run on every frame. Only the recognition model and CTC decoding are covered by published efficiency figures, about 9.5 to 23.3 percent of system energy.">
-        <p class="dg-title">The full pipeline I measured on a Jetson Orin Nano</p>
-        <div class="flow" aria-hidden="true">
-          <span class="node">Video decode</span><span class="arrow">→</span>
-          <span class="node">Person detection</span><span class="arrow">→</span>
-          <span class="node">Crop &amp; resize</span><span class="arrow">→</span>
-          <span class="node hot">Pose estimator<small>largest per-frame network</small></span><span class="arrow">→</span>
-          <span class="node">Keypoint processing</span>
-        </div>
-        <p class="down" aria-hidden="true">↓ keypoint sequence</p>
-        <div class="scope" aria-hidden="true">
-          <span class="node">Recognition model (MSKA)</span><span class="arrow">→</span><span class="node">CTC decoding</span><span class="arrow">→</span><span class="node">Gloss sequence</span>
-          <span class="scope-note">The only part published efficiency figures cover: 9.5–23.3% of measured system energy</span>
-        </div>
-        <div class="legend" aria-hidden="true"><span><i style="background:var(--gold-tint);border:1.5px solid var(--gold)"></i>Where I cut cost</span><span><i style="border:1.5px dashed var(--muted)"></i>Prior work's accounting boundary</span></div>
-      </div>
+      <figure>
+        <button class="zoom frame" data-full="assets/img/skid-slr.webp" data-caption="SKiD-SLR: measure the whole pipeline, then compress what costs" aria-label="Enlarge thesis summary figure">
+          <img src="assets/img/skid-slr.webp" alt="Three-panel summary. Problem: in the original MSKA pipeline, pose estimation takes 98% of the energy per frame and the recognition model 0.5%, and it runs at 4.4 fps on a Jetson Orin Nano. Method: measure every stage, compress the pose estimator (FP16 or INT8, the smaller DWPose-m, every second frame) and adapt the recognition model (re-anchor, train on INT8 keypoints, distill and fuse). Result: SKiD-SLR uses 44 times less energy per frame (0.029 J against 1.27 J), runs at 115 fps, loses 0.4 WER points on new backgrounds where RGB models lose 9 to 43, and keeps test WER at 22.5% against 21.6% for the original." width="2000" height="800">
+        </button>
+        <figcaption>The thesis in one figure. Select it to enlarge.</figcaption>
+      </figure>
     </div>
     <div>
-      <h3>Edge sign language recognition: measuring the whole pipeline</h3>
-      <p class="ctx">M.S. thesis, NTUST, 2026</p>
-      <p class="lead">Papers on efficient continuous sign language recognition report the cost of the recognition model alone. I deployed every stage on edge hardware to find out where the time and energy actually go, then cut it.</p>
+      <h3>SKiD-SLR: sign language recognition on an edge device, measured end to end</h3>
+      <p class="ctx">M.S. thesis, NTUST, completed and defended December 2026. Advisor: Prof. Jenq-Shiou Leu.</p>
+      <p class="lead">Papers on efficient continuous sign language recognition report the cost of the recognition model alone. I measured the whole pipeline, from video to glosses, and found the pose estimator they leave out takes 98% of the energy. Then I compressed it.</p>
       <ul class="did">
-        <li>Converted every neural stage to TensorRT and profiled latency, memory and per-stage energy on an NVIDIA Jetson Orin Nano.</li>
-        <li>Showed a released recognition model breaks on a different pose estimator (unnormalized keypoint confidence), and fixed it with fine-tuning.</li>
-        <li>Tested a distilled student with an RGB-aware teacher against a retrained control, with 95% paired bootstrap intervals.</li>
-        <li>Released the measurement harness as open source. It applies one protocol to keypoint, RGB and two-stream pipelines on Jetson and desktop GPUs.</li>
+        <li>Measured every stage (decode, detection, crop, pose, recognition, CTC decoding) on an NVIDIA Jetson Orin Nano, an ASUS Zenfone 9's NPU and an RTX 3060, with a harness I built and open-sourced.</li>
+        <li>Compressed the pose estimator by model scale, precision (FP16, INT8) and temporal stride, re-anchoring the recognition model to each new estimator. FP16 alone cut energy 2.16× with no measurable accuracy loss.</li>
+        <li>Co-developed distillation from a two-stream teacher that sees RGB and clean keypoints (−0.46 WER points, four-seed mean), plus a meta-part fusion between keypoint streams (−0.57 more).</li>
+        <li>Built an Android benchmark app on ONNX Runtime's QNN provider that runs every network on the phone's NPU. There, SKiD-SLR uses 12× less energy than the original pipeline.</li>
+        <li>Benchmarked against RGB models (VAC, CorrNet, SignDAGC), TwoStream-SLR and CoSign-2s, including a new-background test set I built.</li>
       </ul>
+    </div>
+    <div>
       <dl class="results">
-        <div class="result"><dt>2.41×</dt><dd>less system energy for +1.06 WER, with no retraining</dd></div>
-        <div class="result"><dt>57.70 → 21.78</dt><dd>dev WER recovered after a pose-estimator swap</dd></div>
+        <div class="result"><dt>44×</dt><dd>less energy per frame than the original MSKA pipeline on the Orin (0.029 vs 1.27 J above idle)</dd></div>
+        <div class="result"><dt>115 fps</dt><dd>sustained, vs 4.4 fps; live video needs 25</dd></div>
+        <div class="result"><dt>22.5%</dt><dd>test WER, vs 21.6% for the original</dd></div>
+        <div class="result"><dt>+0.44</dt><dd>WER points on new backgrounds, where RGB models lose 9 to 43</dd></div>
       </dl>
-      <ul class="tags"><li>PyTorch</li><li>ONNX</li><li>TensorRT</li><li>Jetson Orin Nano</li><li>RTMPose / DWPose</li><li>FP16 / INT8</li><li>NVML / RAPL</li><li>Docker</li></ul>
+      <ul class="tags"><li>PyTorch</li><li>ONNX</li><li>TensorRT</li><li>ONNX Runtime (QNN NPU)</li><li>Jetson Orin Nano</li><li>Android</li><li>DWPose</li><li>FP16 / INT8</li><li>Knowledge distillation</li><li>Docker</li></ul>
       <p class="proj-links"><a href="https://github.com/19Jal/cslr-cost-harness" target="_blank" rel="noopener">View the harness on GitHub</a></p>
     </div>
   </article>
@@ -670,7 +669,7 @@ dialog[open]{animation:pop .18s ease-out}
   <div>
     <h2>Background</h2>
     <ol class="timeline">
-      <li><span class="when">2025 to 2027 (expected)</span><b>M.S., Electronics and Computer Engineering, NTUST</b><p>GPA 4.00/4.30, NTUST full scholarship. Graduate researcher, Mobilizing Information Technology Lab.</p></li>
+      <li><span class="when">2025 to 2027 (expected)</span><b>M.S., Electronics and Computer Engineering, NTUST</b><p>GPA 4.00/4.30, NTUST full scholarship. Graduate researcher, Mobilizing Information Technology Lab. Thesis defended December 2026.</p></li>
       <li><span class="when">2023 to 2024</span><b>Electrical and Instrumentation Maintenance, PLN Indonesia Power</b><p>Maintained 100+ motors, transformers, generators, protections and DCS equipment across three units of PLTU Jeranjang.</p></li>
       <li><span class="when">2018 to 2022</span><b>B.Eng., Electrical Engineering (Electronics), ITS</b><p>Cum laude, GPA 3.61/4.00. Lab assistant for industrial electronics; practicum assistant for 50+ students.</p></li>
     </ol>
